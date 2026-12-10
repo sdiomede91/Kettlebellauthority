@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlebell Authority: Homepage Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B0C; --surface:#151517; --surface2:#1D1D20; --line:#2A2A2E;
+    --text:#F2F0EB; --muted:#9B9890; --accent:#FF5A1F; --accent-ink:#1a0a03;
+    --kb16:#F2C230; --kb24:#3FA34D; --kb32:#D9342B; --kb20:#7B4FC9;
+    --display:'Anton', Impact, 'Arial Narrow', sans-serif;
+    --body:'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  .display{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s, background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{background:var(--surface)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+  .logo svg{width:28px;height:28px}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted);font-weight:500}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:flex;gap:10px}
+  .nav-cta .btn{padding:10px 18px;font-size:14px}
+
+  /* hero */
+  .hero{position:relative;padding:96px 0 72px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:780px;height:780px;background:radial-gradient(circle at center, rgba(255,90,31,.22), transparent 60%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+  .hero h1{font-size:clamp(56px,8vw,112px);margin:18px 0 22px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:540px}
+  .search{margin-top:34px;display:flex;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px;max-width:620px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .search .field{flex:1;padding:10px 16px;border-right:1px solid var(--line)}
+  .search .field:last-of-type{border-right:none}
+  .search label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .search input,.search select{background:none;border:none;color:var(--text);font:500 15px var(--body);width:100%;outline:none;margin-top:2px;appearance:none}
+  .search .btn{border-radius:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-size:13px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+
+  /* WOD card */
+  .wod{background:linear-gradient(160deg,#1E1E21,#121214);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative}
+  .wod-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .wod h3{font-size:40px;margin:10px 0 4px}
+  .wod .meta{display:flex;gap:16px;color:var(--muted);font-size:13px;margin-bottom:20px}
+  .wod .meta b{color:var(--text);font-weight:600}
+  .date-badge{text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:8px 12px;font-weight:700;line-height:1.1}
+  .date-badge span{display:block;font-family:var(--display);font-size:28px}
+  .block{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:92px 1fr;gap:12px}
+  .block .tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .block ul{list-style:none;font-size:15px}
+  .block li{display:flex;justify-content:space-between;padding:2px 0}
+  .block li i{font-style:normal;color:var(--muted);font-size:13px}
+  .wod .btn{width:100%;justify-content:center;margin-top:14px}
+  .timer{font-family:var(--display);font-size:13px;letter-spacing:.1em;color:var(--muted)}
+
+  /* stats strip */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:26px 0;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:var(--display);font-size:40px}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  section{padding:96px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:24px}
+  .sec-head h2{font-size:clamp(40px,5vw,64px);margin-top:10px}
+  .sec-head p{color:var(--muted);max-width:420px}
+
+  /* styles grid */
+  .styles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .style{position:relative;border-radius:20px;overflow:hidden;min-height:320px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);background:var(--surface);transition:transform .2s, border-color .2s}
+  .style:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .style .art{position:absolute;inset:0;opacity:.9}
+  .style .art svg{width:100%;height:100%}
+  .style h3{font-size:30px;position:relative}
+  .style p{position:relative;color:var(--muted);font-size:13px;margin-top:6px}
+  .style .num{position:absolute;top:20px;left:22px;font-family:var(--display);color:var(--muted);font-size:14px}
+
+  /* directory */
+  .dir{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .list{display:flex;flex-direction:column;gap:12px}
+  .card{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:border-color .2s}
+  .card:hover{border-color:#444}
+  .card.featured{border-color:rgba(255,90,31,.55);background:linear-gradient(90deg,rgba(255,90,31,.08),var(--surface) 40%)}
+  .thumb{width:84px;height:84px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-family:var(--display);font-size:26px;color:var(--muted)}
+  .card h4{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card .sub{color:var(--muted);font-size:13px;margin:2px 0 8px}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--text)}
+  .badge.f{background:var(--accent);color:var(--accent-ink)}
+  .verified{width:16px;height:16px;color:var(--accent)}
+  .rating{text-align:right;font-size:13px;color:var(--muted)}
+  .rating b{display:block;color:var(--text);font-size:18px}
+  .map{border-radius:20px;border:1px solid var(--line);overflow:hidden;position:relative;min-height:520px;background:#101012}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .pin{position:absolute;transform:translate(-50%,-100%);background:var(--text);color:var(--bg);font-weight:700;font-size:12px;padding:5px 9px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap}
+  .pin.f{background:var(--accent);color:var(--accent-ink)}
+  .map .legend{position:absolute;left:16px;bottom:16px;background:rgba(11,11,12,.85);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:12px;color:var(--muted)}
+
+  /* people */
+  .people{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .person{text-align:center;padding:22px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+  .avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-family:var(--display);font-size:24px;color:var(--bg)}
+  .person b{display:block;font-size:14px}
+  .person span{font-size:12px;color:var(--muted)}
+
+  /* pricing */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tier{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--surface)}
+  .tier.hot{border-color:var(--accent);position:relative}
+  .tier.hot::after{content:"Most popular";position:absolute;top:-12px;left:30px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .tier h3{font-size:28px}
+  .price{font-family:var(--display);font-size:56px;margin:12px 0 4px}
+  .price small{font-family:var(--body);font-size:15px;color:var(--muted);font-weight:500}
+  .tier ul{list-style:none;margin:20px 0 26px;font-size:14px;color:var(--muted)}
+  .tier li{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+  .tier li::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent);margin-top:8px;flex:none}
+  .tier .btn{width:100%;justify-content:center}
+
+  /* newsletter */
+  .news{border-radius:28px;padding:64px;background:var(--accent);color:var(--accent-ink);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .news h2{font-size:clamp(40px,5vw,68px)}
+  .news form{display:flex;background:var(--accent-ink);border-radius:999px;padding:6px}
+  .news input{flex:1;background:none;border:none;color:var(--text);font:500 15px var(--body);padding:0 18px;outline:none}
+  .news button{border:none;cursor:pointer;background:var(--text);color:var(--bg)}
+
+  footer{padding:56px 0;border-top:1px solid var(--line);margin-top:96px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+  .concept{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--surface2);border:1px solid var(--line);font-size:12px;color:var(--muted);padding:8px 12px;border-radius:10px}
+
+  @media (max-width:1000px){
+    .hero-grid,.dir,.news{grid-template-columns:1fr}
+    .styles{grid-template-columns:repeat(2,1fr)}
+    .people{grid-template-columns:repeat(3,1fr)}
+    .tiers{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .strip .wrap{grid-template-columns:repeat(2,1fr)}
+    .news{padding:36px}
+  }
+  @media (max-width:600px){
+    .nav-cta .btn-ghost{display:none}
+    .logo{font-size:18px;white-space:nowrap}
+    .search{flex-direction:column}
+    .search .field{border-right:none;border-bottom:1px solid var(--line)}
+    .styles,.people{grid-template-columns:repeat(2,1fr)}
+    .sec-head{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="kb" viewBox="0 0 64 64">
+      <path d="M20 26c-3-10 2-18 12-18s15 8 12 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="32" cy="40" r="17" fill="currentColor"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l3 2.2 3.7-.2 1 3.6 3 2.2-1.3 3.5 1.3 3.5-3 2.2-1 3.6-3.7-.2L12 23l-3-2.2-3.7.2-1-3.6-3-2.2L2.6 12 1.3 8.5l3-2.2 1-3.6L9 3z"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#0B0B0C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><svg style="color:var(--accent)"><use href="#kb"/></svg>Kettlebell Authority</a>
+    <div class="nav-links">
+      <a href="#directory">Find a Coach</a>
+      <a href="#wod">Today's Workout</a>
+      <a href="#styles">Styles</a>
+      <a href="#people">People</a>
+      <a href="#">Events</a>
+      <a href="#">Learn</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-ghost">List your business</a>
+      <a href="#" class="btn btn-primary">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">The independent home of kettlebell training</div>
+      <h1 class="display">Find your<br><em>coach.</em><br>Train today.</h1>
+      <p class="lead">Every style, every school, every coach. Search 2,400+ kettlebell gyms, certified instructors and sport clubs, or just pick up a bell and do today's workout.</p>
+      <form class="search" onsubmit="return false">
+        <div class="field"><label>Where</label><input placeholder="City or ZIP"></div>
+        <div class="field"><label>Style</label>
+          <select><option>Any style</option><option>Hardstyle</option><option>Kettlebell Sport</option><option>Flow</option><option>Juggling</option></select>
+        </div>
+        <div class="field"><label>Type</label>
+          <select><option>Gyms &amp; coaches</option><option>Online coaching</option><option>Sport clubs</option></select>
+        </div>
+        <button class="btn btn-primary">Search</button>
+      </form>
+      <div class="chips">
+        <a class="chip" href="#">SFG Instructors</a><a class="chip" href="#">RKC Instructors</a><a class="chip" href="#">Kettlebell Sport Clubs</a><a class="chip" href="#">Online Coaching</a><a class="chip" href="#">Women's Classes</a><a class="chip" href="#">Over 50</a>
+      </div>
+    </div>
+
+    <aside class="wod" id="wod">
+      <div class="wod-top">
+        <div>
+          <div class="eyebrow">Daily Workout · Thursday · Double Bell</div>
+          <h3 class="display">The Iron Ladder</h3>
+        </div>
+        <div class="date-badge">DEC<span>10</span></div>
+      </div>
+      <div class="meta"><div><b>32</b> min</div><div><b>2</b> bells</div><div>Level <b>Intermediate</b></div></div>
+      <div class="block"><div class="tag">Warm-up</div><ul><li>Halos + Prying Goblet Squat <i>3 rounds</i></li></ul></div>
+      <div class="block"><div class="tag">Skill</div><ul><li>Double Clean, 3s pause in rack <i>5 × 3</i></li></ul></div>
+      <div class="block"><div class="tag">Main</div><ul><li>Double Clean &amp; Press <i>ladder 1-2-3-4-5</i></li><li>Double Front Squat <i>same reps</i></li><li><span class="timer">EVERY 3:00 × 5</span></li></ul></div>
+      <div class="block"><div class="tag">Finisher</div><ul><li>Two-hand Swing <i>10 on the minute × 6</i></li></ul></div>
+      <a href="#" class="btn btn-primary">Start Train Mode →</a>
+    </aside>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b>2,400+</b><span>Gyms &amp; coaches</span></div>
+    <div class="stat"><b>5</b><span>Training styles</span></div>
+    <div class="stat"><b>365</b><span>Workouts a year</span></div>
+    <div class="stat"><b>12</b><span>Certifications tracked</span></div>
+  </div>
+</div>
+
+<section id="styles">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Styles</div><h2 class="display">Pick your discipline</h2></div>
+      <p>From the tension of Hardstyle to the ten-minute grind of Girevoy Sport, see what each style is, who it suits, and who teaches it near you.</p>
+    </div>
+    <div class="styles">
+      <a class="style" href="#"><span class="num">01</span><div class="art"><svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".35"/><stop offset="1" stop-color="#151517" stop-opacity="0"/></linearGradient></defs><rect width="200" height="320" fill="url(#g1)"/><use href="#kb" x="50" y="40" width="100" height="100" fill="#FF5A1F" color="#FF5A1F" opacity=".85"/></svg></div><h3 class="display">Hardstyle</h3><p>Max tension. Swings, get-ups, presses. SFG &amp; RKC.</p></a>
+      <a class="style" href="#"><span class="num">02</span><div class="art"><svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C230" stop-opacity=".3"/><stop offset="1" stop-color="#151517" stop-opacity="0"/></linearGradient></defs><rect width="200" height="320" fill="url(#g2)"/><use href="#kb" x="30" y="50" width="70" height="70" color="#F2C230"/><use href="#kb" x="100" y="50" width="70" height="70" color="#3FA34D"/></svg></div><h3 class="display">Kettlebell Sport</h3><p>Girevoy Sport. Jerk, snatch, long cycle. 10 minutes, no put-down.</p></a>
+      <a class="style" href="#"><span class="num">03</span><div class="art"><svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B4FC9" stop-opacity=".35"/><stop offset="1" stop-color="#151517" stop-opacity="0"/></linearGradient></defs><rect width="200" height="320" fill="url(#g3)"/><path d="M30 110c30-60 110-60 140 0s-110 60-140 0z" fill="none" stroke="#7B4FC9" stroke-width="4" opacity=".8"/><use href="#kb" x="75" y="80" width="50" height="50" color="#F2F0EB"/></svg></div><h3 class="display">Flow</h3><p>Continuous movement. Halos, figure-8s, transitions.</p></a>
+      <a class="style" href="#"><span class="num">04</span><div class="art"><svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA34D" stop-opacity=".3"/><stop offset="1" stop-color="#151517" stop-opacity="0"/></linearGradient></defs><rect width="200" height="320" fill="url(#g4)"/><g transform="rotate(-30 100 90)"><use href="#kb" x="70" y="55" width="60" height="60" color="#3FA34D"/></g><path d="M40 160 Q100 20 160 160" fill="none" stroke="#3FA34D" stroke-dasharray="4 8" stroke-width="3"/></svg></div><h3 class="display">Juggling</h3><p>Flips, releases and catches. Coordination under load.</p></a>
+      <a class="style" href="#"><span class="num">05</span><div class="art"><svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9342B" stop-opacity=".3"/><stop offset="1" stop-color="#151517" stop-opacity="0"/></linearGradient></defs><rect width="200" height="320" fill="url(#g5)"/><use href="#kb" x="60" y="20" width="80" height="80" color="#D9342B"/><path d="M100 110v40" stroke="#D9342B" stroke-width="4"/></svg></div><h3 class="display">Conditioning</h3><p>American swings, complexes and metcons.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="directory" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Directory · Austin, TX</div><h2 class="display">Coaches near you</h2></div>
+      <a href="#" class="btn btn-ghost">View all 38 in Austin →</a>
+    </div>
+    <div class="dir">
+      <div class="list">
+        <a class="card featured" href="#">
+          <div class="thumb">IB</div>
+          <div><h4>Iron Bell Strength <svg class="verified"><use href="#check"/></svg></h4><div class="sub">Gym · East Austin · 1.2 mi · Drop-in $25</div>
+          <div class="badges"><span class="badge f">Featured</span><span class="badge">SFG II</span><span class="badge">Hardstyle</span></div></div>
+          <div class="rating"><b>4.9</b>128 reviews</div>
+        </a>
+        <a class="card featured" href="#">
+          <div class="thumb">LC</div>
+          <div><h4>Long Cycle Club ATX <svg class="verified"><use href="#check"/></svg></h4><div class="sub">Sport club · Mueller · 3.4 mi</div>
+          <div class="badges"><span class="badge f">Featured</span><span class="badge">IUKL</span><span class="badge">Kettlebell Sport</span></div></div>
+          <div class="rating"><b>5.0</b>41 reviews</div>
+        </a>
+        <a class="card" href="#">
+          <div class="thumb">MR</div>
+          <div><h4>Coach Maya Reyes <svg class="verified"><use href="#check"/></svg></h4><div class="sub">Coach · In person + online · South Lamar</div>
+          <div class="badges"><span class="badge">RKC</span><span class="badge">Pre/Postnatal</span><span class="badge">Flow</span></div></div>
+          <div class="rating"><b>4.8</b>63 reviews</div>
+        </a>
+        <a class="card" href="#">
+          <div class="thumb">GF</div>
+          <div><h4>Grip &amp; Flow Studio</h4><div class="sub">Studio · North Loop · 5.1 mi</div>
+          <div class="badges"><span class="badge">Flow</span><span class="badge">Juggling</span></div></div>
+          <div class="rating"><b>4.7</b>22 reviews</div>
+        </a>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="520" fill="#101012"/>
+          <g stroke="#1F1F23" stroke-width="1">
+            <path d="M0 60H600M0 140H600M0 220H600M0 300H600M0 380H600M0 460H600"/>
+            <path d="M70 0V520M170 0V520M270 0V520M370 0V520M470 0V520M570 0V520"/>
+          </g>
+          <path d="M-20 420 C120 360 200 400 300 330 S480 260 640 300" stroke="#1B2A3A" stroke-width="26" fill="none"/>
+          <path d="M310 0 L330 520" stroke="#2A2A2E" stroke-width="6"/>
+          <path d="M0 250 L600 210" stroke="#2A2A2E" stroke-width="4"/>
+          <circle cx="300" cy="250" r="110" fill="#FF5A1F" opacity=".05"/>
+        </svg>
+        <div class="pin f" style="left:52%;top:46%">Iron Bell · $25</div>
+        <div class="pin f" style="left:63%;top:28%">Long Cycle Club</div>
+        <div class="pin" style="left:38%;top:64%">Maya Reyes</div>
+        <div class="pin" style="left:44%;top:20%">Grip &amp; Flow</div>
+        <div class="pin" style="left:76%;top:58%">+ 6</div>
+        <div class="legend"><span style="color:var(--accent)">●</span> Featured &nbsp; <span style="color:var(--text)">●</span> Listed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="people" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">People</div><h2 class="display">Who to follow</h2></div>
+      <p>The coaches, champions and creators shaping kettlebell training: authors, world-record lifters and the best channels to learn from.</p>
+    </div>
+    <div class="people">
+      <div class="person"><div class="avatar" style="background:var(--accent)">PT</div><b>Pavel Tsatsouline</b><span>StrongFirst · Hardstyle</span></div>
+      <div class="person"><div class="avatar" style="background:var(--kb16)">DJ</div><b>Dan John</b><span>Author · Coach</span></div>
+      <div class="person"><div class="avatar" style="background:var(--kb24)">DV</div><b>Denis Vasilev</b><span>10× World Champ · Sport</span></div>
+      <div class="person"><div class="avatar" style="background:var(--kb20)">LB</div><b>Lauren Brooks</b><span>Kettlebells for Women</span></div>
+      <div class="person"><div class="avatar" style="background:var(--kb32)">ID</div><b>Ivan Denisov</b><span>Elite lifter · Coach</span></div>
+      <div class="person"><div class="avatar" style="background:var(--text)">GN</div><b>Geoff Neupert</b><span>The Giant · Programs</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">For gyms &amp; coaches</div><h2 class="display">Get found by lifters</h2></div>
+      <p>Listing is free, forever. Upgrade when you want more visibility, more leads and the tools to convert them.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier"><h3 class="display">Basic</h3><div class="price">$0</div><ul><li>Listing with location &amp; styles</li><li>Verified certification badges</li><li>1 photo</li><li>Appear in city &amp; style search</li></ul><a href="#" class="btn btn-ghost">Claim your listing</a></div>
+      <div class="tier hot"><h3 class="display">Pro</h3><div class="price">$29<small> /month</small></div><ul><li>Everything in Basic</li><li>Book &amp; message buttons</li><li>Unlimited photos, video &amp; schedule</li><li>Lead analytics dashboard</li><li>No competitor ads on your page</li></ul><a href="#" class="btn btn-primary">Go Pro</a></div>
+      <div class="tier"><h3 class="display">Featured</h3><div class="price">$79<small> /month</small></div><ul><li>Everything in Pro</li><li>Top-3 placement in your city</li><li>Featured badge &amp; orange map pin</li><li>Homepage rotation</li><li>Quarterly Guest Workout</li></ul><a href="#" class="btn btn-ghost">Get Featured</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="news">
+    <div><div class="eyebrow" style="color:var(--accent-ink);opacity:.7">Newsletter</div><h2 class="display">Today's Bell.<br>Every morning.</h2></div>
+    <div><p style="margin-bottom:18px;font-weight:500">The daily workout, one coaching cue and one coach worth knowing, in your inbox at 5am.</p>
+      <form onsubmit="return false"><input placeholder="you@email.com"><button class="btn">Subscribe</button></form></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="logo"><svg style="color:var(--accent)"><use href="#kb"/></svg>Kettlebell Authority</a>
+    <div>Directory · Workouts · Styles · Exercises · Certifications · Events · For Business</div>
+    <div>© 2026 kettlebellauthority.com</div>
+  </div>
+</footer>
+
+<div class="concept">Concept mockup · sample data</div>
+</body>
+</html>
